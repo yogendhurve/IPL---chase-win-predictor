@@ -1,0 +1,5 @@
+model,log_loss,brier,accuracy,logloss_gain_vs_rule_%
+Prior (train win rate),0.6938,0.2503,0.5092,-21.7
+Rule: RRR<CRR,0.5703,0.1917,0.7388,0.0
+Logistic Regression,0.4394,0.1435,0.7924,23.0
+LightGBM,0.4406,0.1411,0.7975,22.7
