@@ -44,17 +44,20 @@ def parse_match(path):
             b += 1
             cum.append(runs)
             left, bl, wl = target - runs, 120 - b, 10 - wk
-            if left <= 0 or wl <= 0 or bl <= 0:    # match decided -> stop
-                return rows
+            done = left <= 0 or wl <= 0 or bl <= 0
+            blk = max(bl, 1)
             rows.append(dict(
                 match_id=mid, date=date, year=int(date[:4]), venue=info.get("venue", ""),
                 batting_team=bat, bowling_team=bowl, target=target,
+                batter=d.get("batter", ""), bowler=d.get("bowler", ""),
                 ball=b, over=(b - 1) // 6 + 1,
                 runs_left=left, balls_left=bl, wickets_left=wl,
-                crr=runs / b * 6, rrr=left / bl * 6,
-                rr_diff=left / bl * 6 - runs / b * 6,
+                crr=runs / b * 6, rrr=left / blk * 6,
+                rr_diff=left / blk * 6 - runs / b * 6,
                 runs_last30=runs - cum[max(0, b - 30)],
-                wicket=int(nw > 0), label=label))
+                wicket=int(nw > 0), final=int(done), label=label))
+            if done:   # decisive ball kept (final=1) so its impact can be credited; excluded from model training
+                return rows
     return rows
 
 
