@@ -1,0 +1,8 @@
+{
+ "mono_minus_lr_logloss": -0.0048,
+ "ci": [
+  -0.0157,
+  0.0085
+ ],
+ "interpretation": "CI includes 0 => LR and LightGBM statistically tied"
+}
